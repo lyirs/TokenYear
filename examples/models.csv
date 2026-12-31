@@ -1,0 +1,15 @@
+model,tokens
+gpt-5.4,5120781260
+gemini-3.1-pro-high,2150377811
+gemini-3.1-pro-medium,869410200
+claude-opus-4.6,2182900424
+gpt-5.3-codex,1620040122
+deepseek-v4-pro,1193750023
+claude-sonnet-4.6,938155004
+gemini-3-flash,651120198
+gpt-5-mini,378964812
+qwen3-coder,215500163
+gemini-2.5-pro,92045802
+deepseek-v4-flash,15212890
+gpt-4o-mini,2916063
+codex-auto-review,90501

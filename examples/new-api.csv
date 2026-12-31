@@ -1,0 +1,5 @@
+Time,Type,Model,Input Tokens,Output Tokens,Cache Read,Cache Write,Request ID
+2026-02-01 10:00:05,Consume,gpt-5.4,1100000,150000,4000,0,example-a
+2026-02-02 14:31:09,Consume,gemini-3.1-pro-high,800000,20000,0,0,example-b
+2026-02-02 14:32:02,Consume,gemini-3.1-pro-medium,172000,8000,1600,0,example-c
+2026-02-03 15:00:05,Refund,gpt-5.4,1100000,150000,4000,0,example-d

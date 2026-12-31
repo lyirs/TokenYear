@@ -1,0 +1,95 @@
+/* Desktop-only source picker. All styling and icons are embedded in the executable. */
+body.choosing main, body.choosing .tabs, body.choosing #save {display:none}
+body.choosing .local {border:0;padding-right:0}
+body.choosing .actions {gap:24px}
+body.choosing #guideBtn {display:none}
+#setup {min-height:0;overflow:auto;flex:1;display:flex;align-items:safe center;justify-content:center;padding:32px 18px;background:radial-gradient(circle,#ffffff10 .8px,transparent 1px) center / 19px 19px,#101213}
+.picker {width:min(100%,544px);background:#181b1d;border:1px solid #34383c;border-radius:19px;padding:29px 30px;box-shadow:0 15px 56px #0004;margin:auto 0}
+.picker-title,.picker-buttons {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.picker-title {margin-bottom:22px}
+.picker-title h2 {font:660 26px/1.25 'Segoe UI Variable Display',var(--font);letter-spacing:-.025em}
+.picker p {font-size:14px;color:var(--mute);margin-top:6px}
+#pick-year {flex:none;width:94px;height:38px;font-size:15px;font-weight:550;background-color:#222629;border-radius:9px}
+.picker-list {border:1px solid #353b3e;overflow:hidden;border-radius:12px;background:#1c2022}
+.picker-list+.picker-list {margin-top:12px}
+.app-option {position:relative;display:flex;align-items:center;gap:13px;min-height:60px;padding:11px 16px;cursor:pointer;transition:background-color .15s}
+.app-option+.app-option {border-top:1px solid #303537}
+.app-option:has(input:checked) {background:#1c2524}
+.app-option:hover {background:#252b2d}
+.app-option .app-title {font-weight:560;font-size:15px;flex-shrink:0}
+.app-option small {margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;line-height:1.2}
+.app-option[data-state="scanning"] small {color:var(--mint)}
+.app-option[data-state="found"] small {color:#a6c6b8}
+.app-option[data-state="found"] small::before {content:'';display:inline-block;vertical-align:2px;width:5px;height:5px;border-radius:50%;margin-right:6px;background:#76d5a8}
+.app-option input {position:absolute;opacity:0;right:16px;width:19px;height:19px;margin:0;cursor:pointer;z-index:1}
+.app-option input:focus-visible+.tick {outline:2px solid var(--mint);outline-offset:4px}
+.app-option .tick {width:19px;height:19px;border-radius:6px;border:1.5px solid #596166;background:#151819;display:grid;place-content:center;flex:none;pointer-events:none}
+.app-option input:checked+.tick {background:var(--mint);border-color:var(--mint)}
+.app-option input:checked+.tick::after {content:'';border:solid #102820;border-width:0 2px 2px 0;width:4px;height:9px;transform:translateY(-1px) rotate(45deg)}
+.app-option:has(input:disabled) {cursor:default}
+.app-icon {width:34px;height:34px;border-radius:9px;color:#76ebbe;background:#70e9bc1a}
+.app-icon svg {width:22px;height:22px}
+.claude .app-icon {color:#ffae83;background:#ffa77b1a}
+.antigravity .app-icon {color:#acb6ff;background:#9bafff1c}
+.harness .app-icon {color:#71d3ff;background:#61cffe19}
+.gemini .app-icon {color:#a9adff;background:#8899ff1a}
+.relay .app-icon {color:#e0e2e8;background:#d4dee812}
+#credentials {border-top:1px solid #33393a;padding:15px 18px 16px}
+#credentials label {display:block;color:#dce0e5;font-size:13px;font-weight:520;margin:0 0 6px}
+#credentials input {height:37px;padding:0 12px;width:100%;background:#121517;border-radius:7px;font-size:14px;border:1px solid #383e42}
+#credentials input+label {margin-top:12px}
+#credentials p,#scan-info {font-size:12px;line-height:1.6;margin-top:10px}
+#credentials #relay-warning,.picker .limited,.app-option[data-state="limited"] small {color:#fac891}
+#scan-info {white-space:pre-line;color:#bac2c6;margin:14px 0 0}
+#scan-info.limited {color:#fac891}
+.picker-buttons {margin-top:23px}
+.picker-buttons .plain {font-size:14px;color:#b7c0c6}
+.picker-buttons .plain:hover {color:var(--mint)}
+#generate {min-width:171px;height:42px;border-radius:9px}
+#generate:not(:disabled)::after {content:'→';font-size:18px;line-height:1;margin:-3px 0 0 4px}
+#collector.native {background:#192a24;color:var(--mint);font-size:14px;font-weight:540;border-color:#36584c;margin:0 0 12px}
+#collector.native:hover {background:#20362d}
+#collector.native i {color:inherit}
+#modalContent a {color:var(--mint)}
+@media(max-height:940px) {
+  .picker:has(#credentials:not([hidden])) .app-option {padding-block:6px;min-height:46px}
+  .picker:has(#credentials:not([hidden])) {padding-block:19px}
+  .picker:has(#credentials:not([hidden])) .picker-title {margin-bottom:14px}
+  .picker:has(#credentials:not([hidden])) .picker-buttons {margin-top:15px}
+}
+@media(max-height:790px) {
+  #setup {padding-block:16px}
+  .picker {padding:20px 24px}
+  .app-option {min-height:51px;padding-block:8px}
+  .picker-title {margin-bottom:15px}
+  .picker-buttons {margin-top:15px}
+  #credentials {padding-block:10px}
+  #credentials p {margin-top:6px}
+}
+@media(max-height:735px) and (min-width:551px) {
+  #setup {padding:10px 16px}
+  .picker:has(#credentials:not([hidden])) {padding-block:14px}
+  .picker:has(#credentials:not([hidden])) .picker-title p {display:none}
+  .picker:has(#credentials:not([hidden])) .picker-buttons {margin-top:10px}
+  #credentials label {margin-bottom:3px}
+  #credentials input+label {margin-top:6px}
+  #credentials input {height:33px}
+  #credentials p {font-size:12px;line-height:1.4}
+}
+@media(max-width:550px) {
+  .picker {padding:21px 16px;border-radius:15px}
+  #setup {padding:14px 9px}
+  .picker-title h2 {font-size:22px}
+  .picker-title p {font-size:13px}
+  .app-option {gap:10px;padding-inline:11px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;row-gap:2px}
+  .app-option .app-icon,.app-option .tick {grid-row:1 / span 2}
+  .app-option .tick {grid-column:3}
+  .app-option input {right:11px}
+  .app-option small {text-align:left;margin-left:0}
+  .app-option .app-title {line-height:1.25}
+  #pick-year {width:83px}
+  .picker-buttons {gap:8px;flex-wrap:wrap-reverse}
+  .picker-buttons button {flex-grow:1;min-height:35px}
+  #generate {min-width:auto}
+  #credentials {padding:13px}
+}

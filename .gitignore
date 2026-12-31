@@ -1,0 +1,27 @@
+# Private reports, local data and development artifacts
+private/
+dist/
+*.json
+*.csv
+*.tsv
+*.jsonl
+*.zst
+*.zstd
+*.sqlite*
+*.png
+!docs/screenshot.png
+!docs/sources.png
+*.exe
+*.zip
+*.html
+!index.html
+!examples/models.csv
+!examples/new-api.csv
+.env*
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.playwright-cli/
+.DS_Store
+Thumbs.db

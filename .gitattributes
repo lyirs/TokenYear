@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.syso binary
+
+# Embed upstream notices byte for byte on every platform.
+THIRD_PARTY_NOTICES.txt -text whitespace=cr-at-eol

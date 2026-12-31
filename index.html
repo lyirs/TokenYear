@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>TokenYear · Annual Token Usage</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23101314'/%3E%3Cpath d='M6 8h26l-3 6H3zm7 8h7l-6 13H7zm10 0h6l-6 13h-6z' fill='%2377e8ba'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 38 32" width="36" height="32" fill="currentColor" aria-hidden="true"><path d="M5 2h33l-4 7H1zm8 10h8l-8 17H5zm11 0h8l-8 17h-8z"/></svg>
+      <h1>TokenYear</h1>
+    </div>
+    <div class="actions">
+      <span class="local"><i data-icon="shield"></i>Runs locally</span>
+      <button class="plain" id="guideBtn" aria-label="Guide"><i data-icon="book"></i><span>Guide</span></button>
+      <button class="primary" id="save"><i data-icon="download"></i>Export PNG</button>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Workspace">
+    <button id="previewTab" aria-pressed="true"><i data-icon="photo"></i>Preview</button>
+    <button id="editorTab" aria-pressed="false"><i data-icon="sliders"></i>Data &amp; settings</button>
+  </nav>
+
+  <main>
+    <aside id="editor" aria-label="Data &amp; settings">
+      <section>
+        <div class="section-title"><h2>Data sources</h2><button class="text-btn" id="manual"><i data-icon="plus"></i>Enter manually</button></div>
+        <input type="file" id="files" accept=".csv,.tsv,.json" multiple hidden>
+        <button id="drop">
+          <i data-icon="upload"></i>
+          <strong id="dropTitle">Drop files or <span>browse</span></strong>
+          <small>CSV, TSV or JSON</small>
+        </button>
+        <button class="line-btn" id="collector"><i data-icon="terminal"></i>Collect local usage<i data-icon="right"></i></button>
+        <div id="sources"></div>
+        <p id="notice" role="status" hidden></p>
+        <button class="text-btn" id="restore" hidden><i data-icon="demo"></i>Load sample data</button>
+      </section>
+      <section>
+        <div class="section-title"><h2>Report settings</h2><button class="text-btn subtle" id="reset"><i data-icon="reset"></i>Reset</button></div>
+        <div class="field"><label for="year">Year</label><select id="year"></select></div>
+        <div class="field"><label for="limit">Models shown</label><select id="limit">
+          <option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="15">Top 15</option><option value="20">Top 20</option>
+          <option value="all">All models</option><option value="custom">Custom count</option><option value="model">End at model</option>
+        </select></div>
+        <div id="byNumber" class="field" hidden><label for="count">Row count</label><input id="count" type="number" min="1" max="200" value="10"></div>
+        <div id="byModel" class="field" hidden><label for="last">Last model</label><select id="last"></select></div>
+        <div class="field"><label for="unit">Total format</label><select id="unit"><option value="auto">Automatic</option><option value="billions">Billions (B)</option><option value="full">Exact count</option></select></div>
+        <label class="field check">Merge reasoning levels<input type="checkbox" class="switch" id="effort" role="switch" checked></label>
+        <label class="field check">Merge dated versions<input type="checkbox" class="switch" id="dates" role="switch" checked></label>
+        <button class="field palette" id="palette"><span>Model colors</span><span id="swatches"></span><i data-icon="right"></i></button>
+      </section>
+      <footer>
+        <button class="outline" id="csv"><i data-icon="table"></i>Export all models as CSV</button>
+        <button class="primary mobile-action" id="returnPreview">View preview<i data-icon="right"></i></button>
+      </footer>
+    </aside>
+    <section id="workspace" aria-label="Report preview">
+      <div class="tools">
+        <div class="preview-title"><h2>Preview</h2><span id="demoTag">Sample data</span><small id="size"></small></div>
+        <div class="zoom-tools">
+          <button class="icon" id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+          <button id="scale" title="Reset zoom">Fit</button>
+          <button class="icon" id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+          <span class="separator"></span>
+          <button class="icon" id="expand" aria-label="Focus mode" title="Focus mode"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div id="stage">
+        <div id="mat">
+          <div id="artboard">
+            <canvas id="poster" role="img" aria-label="Annual Token Usage"></canvas>
+          </div>
+          <div class="empty" id="empty" hidden><i data-icon="photo"></i><h2 id="emptyTitle">No usage data yet</h2><p id="emptyMessage"></p><button class="outline" id="emptyAction">Choose files</button></div>
+        </div>
+      </div>
+      <div class="status">
+        <span id="summary" aria-live="polite"></span>
+        <button class="text-btn" id="details">View details<i data-icon="right"></i></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="modalHeading">
+    <div class="modal-head"><h2 id="modalHeading"></h2><button class="icon" id="dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="modalContent"></div>
+    <div id="modalFooter"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript in your browser to use TokenYear.</noscript>
+  <script src="assets/core.js"></script>
+  <script src="assets/poster.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
