@@ -2,11 +2,13 @@
 
 Make an annual token report from your coding apps and an optional New API relay. TokenYear ranks models by token count, gives each family a color, and exports a PNG or a complete CSV.
 
+[**Download TokenYear.exe for Windows x64**](https://github.com/lyirs/TokenYear/releases/latest/download/TokenYear.exe) · [Release notes and SHA-256](https://github.com/lyirs/TokenYear/releases/latest)
+
 ## Start on Windows
 
-**Double-click `TokenYear.exe`.** The portable Windows x64 app opens in your default browser. You do not need an installer, a terminal, Python, or a package manager.
+**Download and double-click `TokenYear.exe`.** The app opens in your default browser. You do not need an installer, a terminal, Python, or a package manager.
 
-If you downloaded the source ZIP, open `index.html` for [file imports](#file-imports-and-other-platforms) or [build the executable](#build-from-source) for automatic scanning. The source ZIP contains no executable.
+The executable is unsigned. If Windows displays a warning, you can [check the download](#verify-the-download) before opening it.
 
 1. Choose the year. TokenYear preselects apps with local logs. Uncheck any you want to leave out.
 2. If you use a **New API relay**, select it and enter its URL and access key. Skip this step for local logs only.
@@ -87,7 +89,19 @@ Dated rows use the calendar date in the file. Unix timestamps use UTC. Undated r
 - **Automatic** uses K, M, B, and T for short totals. **Exact count** shows the full integer. The CSV always preserves exact counts.
 - PNG exports are normally 2,160 pixels wide. Very long rankings may use a lower resolution or end with an ellipsis to stay within browser canvas limits.
 
+## Verify the download
+
+Open PowerShell in the folder containing the executable and run
+
+```powershell
+Get-FileHash .\TokenYear.exe -Algorithm SHA256
+```
+
+Compare the result with the SHA-256 in the [release notes](https://github.com/lyirs/TokenYear/releases) for your version. If the values differ, discard the file.
+
 ## Build from source
+
+The source ZIP contains no executable. For the ready-to-run app, [download TokenYear.exe](https://github.com/lyirs/TokenYear/releases/latest/download/TokenYear.exe).
 
 The Windows release uses Go 1.23 or newer. The binary embeds the editor, the collectors and the [third-party notices](THIRD_PARTY_NOTICES.txt). Its Windows icon and version resource are checked in. Run `go run ./tools/winicon` only when updating those resources.
 
